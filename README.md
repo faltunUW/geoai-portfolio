@@ -6,14 +6,18 @@ behind it.
 
 **Focus:** Geospatial Data Science and GeoAI, backed by data engineering.
 **Home city for the data:** Seattle.
-**So far:** 1 finished, 1 in progress, 10 planned (updated 23 December 2026).
+**So far:** 2 finished, 10 planned (updated 29 December 2026).
+
+```
+███░░░░░░░░░░░░░░░░░  16%   (2 of 12 projects done)
+```
 
 ## Projects
 
 | # | Project | Area | Status |
 |---|---|---|---|
 | 01 | [**pyography**](https://github.com/faltunUW/pyography): Python geospatial utility package | Software foundations · GIS | ✅ Done: [v0.1.0 on PyPI](https://pypi.org/project/pyography/) |
-| 02 | [**seattle-permits-etl**](https://github.com/faltunUW/seattle-permits-etl): automated geospatial ETL pipeline | Data engineering · GIS | 🚧 In progress: [see build progress](https://github.com/faltunUW/seattle-permits-etl#build-progress) |
+| 02 | [**seattle-permits-etl**](https://github.com/faltunUW/seattle-permits-etl): automated geospatial ETL pipeline | Data engineering · GIS | ✅ Done: [runs every week](https://github.com/faltunUW/seattle-permits-etl/actions/workflows/weekly.yml) |
 | 03 | Urban Development Analytics Dashboard | SQL · Analytics · BI | Planned |
 | 04 | Geospatial Hotspot Detection | Spatial statistics · ML | Planned |
 | 05 | LiDAR-Based Terrain Analysis | 3D geospatial · Remote sensing | Planned |
@@ -46,25 +50,24 @@ A small Python package for coordinates, coordinate systems, true distances and G
 
 ![Seattle neighborhoods in UTM zone 10N, with a walk from Broadway to Pike-Market](https://raw.githubusercontent.com/faltunUW/pyography/main/docs/images/seattle_map.png)
 
-## 02 · seattle-permits-etl 🚧
+## 02 · seattle-permits-etl ✅
 
-A data pipeline that turns Seattle's public building permits (195,011 in the December 2026 download) into clean,
-checked, map-ready tables.
+A data pipeline that turns Seattle's public building permits (195,088 on 29 December 2026) into clean, checked, map-ready
+tables. It's scheduled to run every Monday on GitHub Actions, and keeps its files in a private AWS S3 bucket.
 
-**Working now**
-
-- Downloads a dated copy of the city's data and never edits the original
-- Cleans names, dates and numbers, and gives each permit a fingerprint so changes can be spotted
+- One command does the whole job: download, clean, map, merge, check and report
+- Merges each new download into one final table without creating duplicates, and keeps permits that the city removes
 - Matches permits to Seattle's 94 neighborhoods (99% have a match) and flags problems instead of deleting rows
-- Merges new downloads into one final table without creating duplicates
-- Loads the table into DuckDB and runs six SQL checks on it
-
-**Still to build:** a single command for the whole pipeline, a quality report and map, automated tests on GitHub, AWS S3
-storage with keyless login, and a weekly scheduled run.
+- Six SQL checks in DuckDB. Only a table that passes all of them is published
+- Logs in to AWS without a stored password (OIDC), with access to one bucket only
+- 121 tests, run automatically on Linux and Windows
 
 **Links:** [code](https://github.com/faltunUW/seattle-permits-etl) ·
+[flow chart](https://github.com/faltunUW/seattle-permits-etl/blob/main/docs/pipeline.md) ·
 [data dictionary](https://github.com/faltunUW/seattle-permits-etl/blob/main/docs/DATA_DICTIONARY.md) ·
 [design decisions](https://github.com/faltunUW/seattle-permits-etl/blob/main/docs/DECISIONS.md)
+
+![Seattle building permits per square mile, by neighborhood](https://raw.githubusercontent.com/faltunUW/seattle-permits-etl/main/docs/images/permits_map.png)
 
 ## How each project is documented
 
